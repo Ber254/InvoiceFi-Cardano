@@ -8,10 +8,11 @@ dist/
 # Dependencies
 node_modules/
 
-# Environment
+# Environment (never commit real .env files; use .env.example)
+.env
 .env.local
-# The off-chain secrets file (MNEMONIC). The root .env is the shared
-# connection seam and is committed.
+!.env.example
+# The off-chain secrets file (MNEMONIC) and the root .env are local only.
 off-chain/.env
 
 # IDE
@@ -23,3 +24,6 @@ off-chain/.env
 # OS
 .DS_Store
 Thumbs.db
+
+# Build copy of the blueprint (the committed one is blueprint/plutus.json)
+on-chain/plutus.json
