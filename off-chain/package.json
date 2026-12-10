@@ -1,7 +1,7 @@
 {
   "name": "invoicefi-off-chain",
   "version": "0.0.0",
-  "description": "Off-chain InvoiceFi bindings for invoicefi — importable as a library",
+  "description": "Off-chain InvoiceFi bindings for invoicefi \u2014 importable as a library",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -26,7 +26,11 @@
     "pretypecheck": "npm run bundle-blueprint",
     "typecheck": "tsc --noEmit",
     "pretest": "npm run bundle-blueprint",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "demo": "tsx src/demo.ts",
+    "predemo": "npm run bundle-blueprint",
+    "addresses": "tsx src/addresses.ts",
+    "preaddresses": "npm run bundle-blueprint"
   },
   "dependencies": {
     "@meshsdk/core": "2.0.1",

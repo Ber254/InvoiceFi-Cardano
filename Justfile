@@ -41,6 +41,16 @@ frontend:
     npm --prefix frontend install --no-fund --no-audit --loglevel=error
     npm --prefix frontend run dev
 
+# Run the whole demo story (needs .env; see .env.example). On a local devnet it needs nothing.
+demo:
+    npm --prefix off-chain install --no-fund --no-audit --loglevel=error
+    npm --prefix off-chain run demo
+
+# Print the script address and policy ids for VERIFIER_KEY_HASH (no chain access).
+addresses:
+    npm --prefix off-chain install --no-fund --no-audit --loglevel=error
+    npm --prefix off-chain run --silent addresses
+
 build-frontend:
     npm --prefix frontend install --no-fund --no-audit --loglevel=error
     npm --prefix frontend run build
