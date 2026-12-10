@@ -39,8 +39,8 @@ use invoicefi/types.{
 
 // ---------------------------------------------------------------- names -----
 
-/// State-NFT name: `INV-` ++ first 28 bytes of blake2b_256(tx_id ++ index).
-/// The index is appended as one byte, so seeds with index > 255 are rejected
+/// State-NFT name: `INV-` ++ first 28 bytes of blake2b_256(index_byte ++ tx_id).
+/// The index is PREPENDED as one byte (`bytearray.push`), so seeds with index > 255 are rejected
 /// (the builtin `push` fails), which is harmless: pick another seed UTxO.
 pub fn nft_name_for(seed: OutputReference) -> AssetName {
   let digest = blake2b_256(

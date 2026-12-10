@@ -24,7 +24,7 @@ Authorizers are *credentials* (a key or a script) following the ContractsLibrary
 - **tUSD**: test stablecoin, 6 decimals, open minting policy (tests only). Its policy id is a script parameter. ADA only pays fees and min-UTxO.
 - **State NFT** `INV-` ‖ `suffix`: one per operation, held by the operation UTxO.
 - **Participation token** `SHR-` ‖ `suffix`: one unit per tUSD base unit contributed.
-- `suffix` = first 28 bytes of `blake2b_256(seed_tx_id ‖ seed_output_index as one byte)`, where *seed* is a UTxO spent at creation. Both assets are minted under the validator's own policy (policy id = script hash = address hash).
+- `suffix` = first 28 bytes of `blake2b_256(seed_output_index as one byte ‖ seed_tx_id)`, where *seed* is a UTxO spent at creation. Both assets are minted under the validator's own policy (policy id = script hash = address hash).
 
 ## 4. State
 

@@ -1,50 +1,52 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  getBundledValidators,
-  GiftCardContract,
-  hasBundledBlueprint,
-} from "./contract.js";
+import { decodeDatum, encodeDatum, formatTusd, nftNameFor, parseTusd, shareNameFor, shareOf, type InvoiceDatum } from "./contract.js";
+import { serializeData, stringToHex } from "@meshsdk/core";
 
-// The blueprint is bundled before tests run (the npm "pretest" hook calls
-// scripts/bundle-blueprint.mjs), so these run only once the on-chain component
-// has been built. They need no wallet or network — script parameterisation and
-// address derivation are pure.
-const bundled = hasBundledBlueprint();
-
-// A throwaway seed UTxO — script derivation is pure, so any well-formed
-// reference works for an offline test.
-const SEED_UTXO = {
-  txHash: "0000000000000000000000000000000000000000000000000000000000000000",
-  outputIndex: 0,
-};
-
-describe("GiftCard off-chain", () => {
-  it.runIf(bundled)("bundles both validators from the blueprint", () => {
-    const { giftCard, redeem } = getBundledValidators();
-    expect(giftCard.length).toBeGreaterThan(0);
-    expect(redeem.length).toBeGreaterThan(0);
+describe("off-chain helpers", () => {
+  it("derives the NFT name exactly as the validator does (shared vector with engine.test.ak)", () => {
+    expect(nftNameFor("00".repeat(32), 1)).toBe(
+      "494e562d428b4cef4d1d1818057377c3f146d8deffeded0fed29782949bdee74",
+    );
   });
 
-  it.runIf(bundled)(
-    "derives a policy id and redeem address from the bundled blueprint",
-    () => {
-      // No validators passed — the contract uses the bundled blueprint.
-      const contract = new GiftCardContract({
-        // Pure derivation does not touch these; cast for the offline test.
-        provider: undefined as never,
-        wallet: undefined as never,
-        network: "preview",
-      });
+  it("rejects seed indexes that do not fit in one byte", () => {
+    expect(() => nftNameFor("00".repeat(32), 256)).toThrow();
+  });
 
-      const scripts = contract.getScripts("hello world", SEED_UTXO);
+  it("names the participation token with the same suffix", () => {
+    const nft = nftNameFor("11".repeat(32), 0);
+    const share = shareNameFor(nft);
+    expect(share.startsWith(stringToHex("SHR-"))).toBe(true);
+    expect(share.slice(8)).toBe(nft.slice(8));
+  });
 
-      // Policy id is a 28-byte blake2b-224 hash → 56 hex chars.
-      expect(scripts.policyId).toMatch(/^[0-9a-f]{56}$/);
-      // Preview/preprod script addresses are bech32 with the `addr_test` HRP.
-      expect(scripts.redeemAddress.startsWith("addr_test")).toBe(true);
-      // The asset unit is policy id + hex token name ("hello world").
-      expect(scripts.unit).toBe(scripts.policyId + "68656c6c6f20776f726c64");
-    },
-  );
+  it("pays floor(funds * burned / outstanding)", () => {
+    expect(shareOf(10_000_000_000n, 3_000_000_000n, 8_500_000_000n)).toBe(3_529_411_764n);
+    expect(shareOf(10n, 1n, 3n)).toBe(3n);
+  });
+
+  it("parses and formats tUSD with 6 decimals", () => {
+    expect(parseTusd("8500")).toBe(8_500_000_000n);
+    expect(parseTusd("0.5")).toBe(500_000n);
+    expect(formatTusd(8_500_000_000n)).toBe("8,500.00");
+  });
+
+  it("round-trips the datum through CBOR", () => {
+    const d: InvoiceDatum = {
+      producerPkh: "aa".repeat(28),
+      producerStakeHash: "bb".repeat(28),
+      buyerPkh: "cc".repeat(28),
+      invoiceAmount: 10_000_000_000n,
+      financingAmount: 8_500_000_000n,
+      totalContributed: 3_000_000_000n,
+      fundingDeadline: 1_800_000_000_000n,
+      dueDate: 1_800_000_600_000n,
+      invoiceHash: "dd".repeat(32),
+      deliveryHash: "ee".repeat(32),
+      tokensRemaining: 3_000_000_000n,
+      status: "Open",
+    };
+    expect(decodeDatum(serializeData(encodeDatum(d), "Mesh"))).toEqual(d);
+  });
 });

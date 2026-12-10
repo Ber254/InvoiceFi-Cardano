@@ -1,7 +1,7 @@
 {
   "name": "invoicefi-off-chain",
   "version": "0.0.0",
-  "description": "Off-chain GiftCard bindings for invoicefi — importable as a library",
+  "description": "Off-chain InvoiceFi bindings for invoicefi — importable as a library",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -25,13 +25,12 @@
     "build": "tsc",
     "pretypecheck": "npm run bundle-blueprint",
     "typecheck": "tsc --noEmit",
-    "prestart": "npm run bundle-blueprint",
-    "start": "tsx src/cli.ts",
     "pretest": "npm run bundle-blueprint",
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "@meshsdk/core": "2.0.1",
+    "@noble/hashes": "^1.8.0",
     "dotenv": "^16.4.0"
   },
   "devDependencies": {

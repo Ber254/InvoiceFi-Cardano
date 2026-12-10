@@ -8,7 +8,7 @@ use aiken/interval
 use aiken/primitive/bytearray
 use cardano/address.{Address, Inline, Script, VerificationKey}
 use cardano/assets
-use cardano/transaction.{InlineDatum, Output, Transaction}
+use cardano/transaction.{InlineDatum, Output, OutputReference, Transaction}
 use invoicefi/engine
 use invoicefi/fixtures.{
   ada, base, buyer_key, deadline, fake_tusd, funded, invoice, junk, late,
@@ -1504,4 +1504,14 @@ test iso_refund_fail_when_funded() fail {
     [],
   )
   run(d, Refund, t)
+}
+
+/// Cross-language vector: the TypeScript `nftNameFor` (off-chain/src/contract.test.ts)
+/// asserts the same name for the same seed. Keeps both sides from drifting.
+test nft_name_matches_offchain_vector() {
+  let seed = OutputReference {
+    transaction_id: #"0000000000000000000000000000000000000000000000000000000000000000",
+    output_index: 1,
+  }
+  engine.nft_name_for(seed) == #"494e562d428b4cef4d1d1818057377c3f146d8deffeded0fed29782949bdee74"
 }
