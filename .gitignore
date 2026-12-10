@@ -27,3 +27,9 @@ Thumbs.db
 
 # Build copy of the blueprint (the committed one is blueprint/plutus.json)
 on-chain/plutus.json
+
+# Yaci devnet runtime files
+devnet/.yaci-devnet.log
+devnet/logs/
+devnet/yaci-cli.history
+.yaci-devnet.log
