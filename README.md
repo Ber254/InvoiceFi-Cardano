@@ -99,17 +99,19 @@ Story: GreenMed (producer) invoices PharmaLab (buyer) for 10,000; financing 8,50
 
 ## Preprod deployment
 
-> **Pending**: addresses and transaction hashes are filled in after the demo is run on preprod with the team wallets. The script address depends on the verifier key.
+<!-- PREPROD:START -->
+> **Pending**: run `just demo` on preprod, then `just fill-readme` to replace this block with the real addresses and transaction hashes. The script address depends on the verifier key.
 
 | Item | Value |
 |---|---|
 | Verifier key hash | _pending_ |
 | `invoice` script address | _pending_ |
 | `invoice` policy id (state NFT and participation tokens) | _pending_ |
-| `tusd` policy id | `def68337867cb4f1f95b6b811fedbfcdd7780d10a95cc072077088ea` |
-| Demo transactions | _pending_ (see `deployments/preprod.json`) |
+| `tusd` policy id | _pending_ |
+| Demo transactions | _pending_ |
+<!-- PREPROD:END -->
 
-On Cardano, "deploying" a validator means fixing its parameters: the address and policy id above follow from the compiled blueprint and the verifier key (`just addresses`).
+On Cardano, "deploying" a validator means fixing its parameters: the address and policy id follow from the compiled blueprint and the verifier key (`just addresses`).
 
 ## ContractsLibrary: what we used and what we did not
 

@@ -30,7 +30,8 @@
     "demo": "tsx src/demo.ts",
     "predemo": "npm run bundle-blueprint",
     "addresses": "tsx src/addresses.ts",
-    "preaddresses": "npm run bundle-blueprint"
+    "preaddresses": "npm run bundle-blueprint",
+    "fill-readme": "node scripts/fill-readme.mjs"
   },
   "dependencies": {
     "@meshsdk/core": "2.0.1",

@@ -51,6 +51,10 @@ addresses:
     npm --prefix off-chain install --no-fund --no-audit --loglevel=error
     npm --prefix off-chain run --silent addresses
 
+# Fill the README's preprod block from deployments/preprod.json.
+fill-readme:
+    npm --prefix off-chain run --silent fill-readme
+
 build-frontend:
     npm --prefix frontend install --no-fund --no-audit --loglevel=error
     npm --prefix frontend run build
