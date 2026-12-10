@@ -33,3 +33,8 @@ devnet/.yaci-devnet.log
 devnet/logs/
 devnet/yaci-cli.history
 .yaci-devnet.log
+
+# Next.js
+.next/
+*.tsbuildinfo
+frontend/out/

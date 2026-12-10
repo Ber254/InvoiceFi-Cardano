@@ -2,11 +2,10 @@ import { describe, expect, it } from "vitest";
 import { MeshWallet } from "@meshsdk/core";
 
 import {
-  addWitnesses,
   InvoiceFiContract,
   parseTusd,
   sha256Hex,
-  signWitnesses,
+  waitForTx,
   tusdPolicyId,
 } from "./contract.js";
 import { createProvider, keyHashOf, loadEnv, resolveNetwork, walletFromMnemonic } from "./node.js";
@@ -53,8 +52,8 @@ describe.skipIf(!devnet)("InvoiceFi on a Yaci devnet", () => {
       const send = async (built: Sendable) => {
         await built.sign();
         // Yaci does not report script validity, so `awaitInclusion()` refuses; poll the tx instead.
-        const txHash = (await built.submit()) as unknown as string;
-        await provider.onTxConfirmed(typeof txHash === "string" ? txHash : (built as any).txHash);
+        await built.submit();
+        await waitForTx(provider, built.txHash);
       };
       const cp = contractFor(producer.w);
       const cb = contractFor(buyer.w);
@@ -80,10 +79,13 @@ describe.skipIf(!devnet)("InvoiceFi on a Yaci devnet", () => {
         });
         // Producer signs, then the verifier co-signs the partial transaction.
         await built.sign();
-        const w = await signWitnesses(verifier.w as any, built.partialTx);
-        const full = await addWitnesses(built.partialTx, w);
-        const txHash = await provider.submitTx(full);
-        await provider.onTxConfirmed(txHash);
+        const review = await cp.reviewCreation(built.partialTx);
+        expect(review.operation.nftName).toBe(nftName);
+        expect(review.operation.datum.status).toBe("PendingAcceptance");
+        expect(review.signedBy).toContain(await keyHashOf(producer.w));
+        expect(review.signedBy).not.toContain(verifierKey);
+        const txHash = await contractFor(verifier.w).cosignAndSubmit(built.partialTx, verifier.w as any);
+        await waitForTx(provider, txHash);
         // The indexer can lag a moment behind confirmation: retry the read.
         let op;
         for (let t = 0; t < 30 && !op; t++) {

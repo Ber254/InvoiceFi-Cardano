@@ -20,6 +20,11 @@ import {
   pubKeyAddress,
   resolveScriptHash,
   serializeAddressObj,
+  Signer,
+  signedKeyHashes,
+  signWitnesses,
+  addWitnesses,
+  toMeshUtxo,
   spend,
   stringToHex,
   TxBuilder,
@@ -412,6 +417,43 @@ export class InvoiceFiContract {
     );
   }
 
+  // -- co-signing (the verifier's side of `createOperation`) --------------------------
+
+  /**
+   * Read a creation transaction as the verifier would before signing it: what it mints, the
+   * datum it locks and which keys have signed so far. Nothing is trusted from the sender: the
+   * inputs are looked up on chain and the output is parsed with the same code as any operation.
+   */
+  async reviewCreation(partialTx: string): Promise<{
+    operation: Operation;
+    signedBy: string[];
+    missing: string[];
+    mintsExactlyOneNft: boolean;
+  }> {
+    const built = await this.builder.fromCbor(partialTx);
+    let operation: Operation | undefined;
+    for (const o of built.outputs) {
+      const u = toMeshUtxo(o) as unknown as UTxO;
+      if (u.output.address === this.scriptAddress) operation = this.parseOperation(u);
+      if (operation) break;
+    }
+    if (!operation) throw new Error("This transaction does not create an InvoiceFi operation for this script");
+    const mints = built.parts.filter((p: any) => p.type === "mint");
+    return {
+      operation,
+      signedBy: [...(await signedKeyHashes(partialTx))],
+      missing: built.missing.map((k: any) => k.keyHash as string),
+      mintsExactlyOneNft: mints.length === 1,
+    };
+  }
+
+  /** Add the verifier's witness to a partially signed creation and submit it. Returns the tx hash. */
+  async cosignAndSubmit(partialTx: string, verifier: Signer): Promise<string> {
+    const witness = await signWitnesses(verifier, partialTx);
+    const full = await addWitnesses(partialTx, witness);
+    return this.provider.submitTx(full);
+  }
+
   // -- tUSD faucet -------------------------------------------------------------
 
   /** Mint test tUSD to the wallet. The policy is open: anyone may mint any amount (tests only). */
@@ -655,4 +697,22 @@ export function tusdPolicyId(compiledCode?: string): string {
 }
 
 // Re-exported so a frontend or script only needs this package for co-signing.
-export { addWitnesses, signWitnesses } from "@meshsdk/core";
+export { addWitnesses, signWitnesses };
+
+/**
+ * Resolve once the provider can see the transaction on chain. Polls `fetchTxInfo` (the provider's
+ * `onTxConfirmed` is callback-style and its retry budget varies between providers).
+ */
+export async function waitForTx(provider: ChainProvider, txHash: string, timeoutMs = 240_000): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  for (;;) {
+    try {
+      const info = await provider.fetchTxInfo(txHash);
+      if (info) return;
+    } catch {
+      // Not indexed yet: keep polling.
+    }
+    if (Date.now() > deadline) throw new Error(`Transaction ${txHash} was not confirmed in time`);
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+}

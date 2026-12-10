@@ -1,0 +1,28 @@
+{
+  "name": "invoicefi-frontend",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "prebuild:lib": "npm --prefix ../off-chain install --no-fund --no-audit --loglevel=error",
+    "build:lib": "npm --prefix ../off-chain run build",
+    "predev": "npm run prebuild:lib && npm run build:lib",
+    "dev": "next dev",
+    "prebuild": "npm run prebuild:lib && npm run build:lib",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@meshsdk/core": "2.0.1",
+    "invoicefi-off-chain": "file:../off-chain",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}
