@@ -175,8 +175,12 @@ for (let k = 0; k < 3; k++) {
   const before = await c[inv[k]].tusdBalanceOf(addr[inv[k]]);
   await send(`Claim (${inv[k]})`, await c[inv[k]].claim(op, contrib[k]));
   if (k < 2) op = await reread(op);
-  await sleep(3000);
-  const after = await c[inv[k]].tusdBalanceOf(addr[inv[k]]);
+  // The indexer lags behind confirmation: wait until the payout shows up.
+  let after = before;
+  for (let t = 0; t < 30 && after === before; t++) {
+    await sleep(2000);
+    after = await c[inv[k]].tusdBalanceOf(addr[inv[k]]);
+  }
   log(`    ${inv[k]} received ${formatTusd(after - before)} tUSD`);
 }
 
