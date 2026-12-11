@@ -87,6 +87,8 @@ just frontend                                   # http://localhost:3000
 
 Use a CIP-30 wallet (Eternl, Lace, ...) on preprod. The wallet menu has a button for test tUSD. Provider: `NEXT_PUBLIC_BLOCKFROST_API_KEY`, or Koios (token optional; the public endpoint is rate limited). The key ships to the browser: use a dedicated preprod project.
 
+> **Provider note:** Blockfrost announced it stops serving Preprod on 30 Dec 2026. After that date use Koios: leave the Blockfrost variables empty (public endpoint) or set `NEXT_PUBLIC_KOIOS_API_KEY`. The same applies to `.env` for the scripts (`KOIOS_API_KEY`).
+
 ### Demo script
 
 ```bash
