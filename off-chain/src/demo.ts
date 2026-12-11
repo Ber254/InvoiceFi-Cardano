@@ -79,6 +79,7 @@ if (isDevnet) {
   }
 } else {
   for (const role of ROLES) {
+    if (role === "verifier") continue; // only adds a signature; the producer pays the fees
     const ada = (await provider.fetchAddressUTxOs(addr[role])).reduce(
       (s, u) => s + BigInt(u.output.amount.find((a) => a.unit === "lovelace")?.quantity ?? 0),
       0n,
