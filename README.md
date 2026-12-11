@@ -100,15 +100,32 @@ Story: GreenMed (producer) invoices PharmaLab (buyer) for 10,000; financing 8,50
 ## Preprod deployment
 
 <!-- PREPROD:START -->
-> **Pending**: run `just demo` on preprod, then `just fill-readme` to replace this block with the real addresses and transaction hashes. The script address depends on the verifier key.
-
 | Item | Value |
 |---|---|
-| Verifier key hash | _pending_ |
-| `invoice` script address | _pending_ |
-| `invoice` policy id (state NFT and participation tokens) | _pending_ |
-| `tusd` policy id | _pending_ |
-| Demo transactions | _pending_ |
+| Verifier key hash | `4aedfc7641052100b0e99d8d785e6b529bef158a3354515cae8fe80c` |
+| `invoice` script address | [`addr_test1wpgp496xs26hjt8xl2rc4scuuul930nhnxly6s0qasvks2q9atmk0`](https://preprod.cardanoscan.io/address/addr_test1wpgp496xs26hjt8xl2rc4scuuul930nhnxly6s0qasvks2q9atmk0) |
+| `invoice` policy id (state NFT and participation tokens) | `501a974682b5792ce6fa878ac31ce73e58be7799be4d41e0ec196828` |
+| `tusd` policy id | `def68337867cb4f1f95b6b811fedbfcdd7780d10a95cc072077088ea` |
+| Demo operation state NFT | `501a974682b5792ce6fa878ac31ce73e58be7799be4d41e0ec196828494e562d58fed8f5614b05bea225a2ae14e3121119bb6635238308c93cefa905` |
+
+Demo transactions (fictional data, run on preprod):
+
+| Step | Transaction |
+|---|---|
+| Mint 10,000 tUSD (buyer) | [`9a9ab23c84e00f11e474475b1cd5f96ffd161d5337c71bed20dc6a24c00f271d`](https://preprod.cardanoscan.io/transaction/9a9ab23c84e00f11e474475b1cd5f96ffd161d5337c71bed20dc6a24c00f271d) |
+| Mint 3000 tUSD (investor1) | [`2aea3646c7a87b1bbeef8f1f283d282c1cfa688beb4985d01da09b96d6c53f29`](https://preprod.cardanoscan.io/transaction/2aea3646c7a87b1bbeef8f1f283d282c1cfa688beb4985d01da09b96d6c53f29) |
+| Mint 2500 tUSD (investor2) | [`65c4e5620cb189bfb0cec211ef05c9adc1a5fef28ce703c6d34620afc6c60aa3`](https://preprod.cardanoscan.io/transaction/65c4e5620cb189bfb0cec211ef05c9adc1a5fef28ce703c6d34620afc6c60aa3) |
+| Mint 3000 tUSD (investor3) | [`34ff6b7d0026ab151fc41f226b9ddd28e853ff992cae88f5047a530b09ab779c`](https://preprod.cardanoscan.io/transaction/34ff6b7d0026ab151fc41f226b9ddd28e853ff992cae88f5047a530b09ab779c) |
+| Create operation (producer + verifier) | [`ea9eb6ff88346ed49bdc4e9c3fd4b89c013d51ab99425ea7ed163ace819ffc65`](https://preprod.cardanoscan.io/transaction/ea9eb6ff88346ed49bdc4e9c3fd4b89c013d51ab99425ea7ed163ace819ffc65) |
+| Accept (buyer) | [`e990a9581a4c7bd7ac90c0ca92c8dfde7a84fe4d5123065729a7bca2ae96aa89`](https://preprod.cardanoscan.io/transaction/e990a9581a4c7bd7ac90c0ca92c8dfde7a84fe4d5123065729a7bca2ae96aa89) |
+| Contribute 3000 (investor1) | [`d711234712cafcc6f0601d9ddcf714b217aa7ec807851f6b13b1b2f822df3402`](https://preprod.cardanoscan.io/transaction/d711234712cafcc6f0601d9ddcf714b217aa7ec807851f6b13b1b2f822df3402) |
+| Contribute 2500 (investor2) | [`49442f378dd7b76a7ef1b087e64ca1b10a60dc07bb547fb824ac67ea996a7e69`](https://preprod.cardanoscan.io/transaction/49442f378dd7b76a7ef1b087e64ca1b10a60dc07bb547fb824ac67ea996a7e69) |
+| Contribute 3000 (investor3) | [`280aee17dac33811cc52e56b3a29f8e13e4f19228e5744a54b4482952c19599b`](https://preprod.cardanoscan.io/transaction/280aee17dac33811cc52e56b3a29f8e13e4f19228e5744a54b4482952c19599b) |
+| Disburse financing to producer | [`e78fc3b0d0e7c78a4ea6d0def8130aaf8ffddba5e59481e76eff73e69fe05ff5`](https://preprod.cardanoscan.io/transaction/e78fc3b0d0e7c78a4ea6d0def8130aaf8ffddba5e59481e76eff73e69fe05ff5) |
+| Repay 10,000 (buyer) | [`2931c70a59ff7e46cd0306c5feb872028d0a181eb0b8c2005d519f7291d9e423`](https://preprod.cardanoscan.io/transaction/2931c70a59ff7e46cd0306c5feb872028d0a181eb0b8c2005d519f7291d9e423) |
+| Claim (investor1) | [`d5f515c677a5c58fde56e8eadd8678fde0fb34592b1260c24f29a94e659d198d`](https://preprod.cardanoscan.io/transaction/d5f515c677a5c58fde56e8eadd8678fde0fb34592b1260c24f29a94e659d198d) |
+| Claim (investor2) | [`9ea2d49d8ef11271209062feb893e3915e04ac1f70f9d4e668210813c560ce85`](https://preprod.cardanoscan.io/transaction/9ea2d49d8ef11271209062feb893e3915e04ac1f70f9d4e668210813c560ce85) |
+| Claim (investor3) | [`c800ffc456e4b13e56792dde6aca9a6d46593bfe6b31aad06301fbd1c347050b`](https://preprod.cardanoscan.io/transaction/c800ffc456e4b13e56792dde6aca9a6d46593bfe6b31aad06301fbd1c347050b) |
 <!-- PREPROD:END -->
 
 On Cardano, "deploying" a validator means fixing its parameters: the address and policy id follow from the compiled blueprint and the verifier key (`just addresses`).

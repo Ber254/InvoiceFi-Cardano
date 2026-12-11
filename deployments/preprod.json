@@ -1,0 +1,66 @@
+{
+  "network": "preprod",
+  "scriptAddress": "addr_test1wpgp496xs26hjt8xl2rc4scuuul930nhnxly6s0qasvks2q9atmk0",
+  "scriptPolicyId": "501a974682b5792ce6fa878ac31ce73e58be7799be4d41e0ec196828",
+  "tusdPolicyId": "def68337867cb4f1f95b6b811fedbfcdd7780d10a95cc072077088ea",
+  "verifierKeyHash": "4aedfc7641052100b0e99d8d785e6b529bef158a3354515cae8fe80c",
+  "operationNft": "501a974682b5792ce6fa878ac31ce73e58be7799be4d41e0ec196828494e562d58fed8f5614b05bea225a2ae14e3121119bb6635238308c93cefa905",
+  "steps": [
+    {
+      "step": "Mint 10,000 tUSD (buyer)",
+      "txHash": "9a9ab23c84e00f11e474475b1cd5f96ffd161d5337c71bed20dc6a24c00f271d"
+    },
+    {
+      "step": "Mint 3000 tUSD (investor1)",
+      "txHash": "2aea3646c7a87b1bbeef8f1f283d282c1cfa688beb4985d01da09b96d6c53f29"
+    },
+    {
+      "step": "Mint 2500 tUSD (investor2)",
+      "txHash": "65c4e5620cb189bfb0cec211ef05c9adc1a5fef28ce703c6d34620afc6c60aa3"
+    },
+    {
+      "step": "Mint 3000 tUSD (investor3)",
+      "txHash": "34ff6b7d0026ab151fc41f226b9ddd28e853ff992cae88f5047a530b09ab779c"
+    },
+    {
+      "step": "Create operation (producer + verifier)",
+      "txHash": "ea9eb6ff88346ed49bdc4e9c3fd4b89c013d51ab99425ea7ed163ace819ffc65"
+    },
+    {
+      "step": "Accept (buyer)",
+      "txHash": "e990a9581a4c7bd7ac90c0ca92c8dfde7a84fe4d5123065729a7bca2ae96aa89"
+    },
+    {
+      "step": "Contribute 3000 (investor1)",
+      "txHash": "d711234712cafcc6f0601d9ddcf714b217aa7ec807851f6b13b1b2f822df3402"
+    },
+    {
+      "step": "Contribute 2500 (investor2)",
+      "txHash": "49442f378dd7b76a7ef1b087e64ca1b10a60dc07bb547fb824ac67ea996a7e69"
+    },
+    {
+      "step": "Contribute 3000 (investor3)",
+      "txHash": "280aee17dac33811cc52e56b3a29f8e13e4f19228e5744a54b4482952c19599b"
+    },
+    {
+      "step": "Disburse financing to producer",
+      "txHash": "e78fc3b0d0e7c78a4ea6d0def8130aaf8ffddba5e59481e76eff73e69fe05ff5"
+    },
+    {
+      "step": "Repay 10,000 (buyer)",
+      "txHash": "2931c70a59ff7e46cd0306c5feb872028d0a181eb0b8c2005d519f7291d9e423"
+    },
+    {
+      "step": "Claim (investor1)",
+      "txHash": "d5f515c677a5c58fde56e8eadd8678fde0fb34592b1260c24f29a94e659d198d"
+    },
+    {
+      "step": "Claim (investor2)",
+      "txHash": "9ea2d49d8ef11271209062feb893e3915e04ac1f70f9d4e668210813c560ce85"
+    },
+    {
+      "step": "Claim (investor3)",
+      "txHash": "c800ffc456e4b13e56792dde6aca9a6d46593bfe6b31aad06301fbd1c347050b"
+    }
+  ]
+}
