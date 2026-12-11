@@ -6,6 +6,10 @@ export const config = {
   network: (process.env.NEXT_PUBLIC_CARDANO_NETWORK ?? "preprod") as Network,
   /** Blockfrost project id for the network above. Public by nature: it ships to the browser. */
   blockfrostKey: (process.env.NEXT_PUBLIC_BLOCKFROST_API_KEY ?? "").trim(),
+  /** Custom Blockfrost-compatible endpoint (e.g. Demeter). Empty = blockfrost.io. */
+  blockfrostBaseUrl: (process.env.NEXT_PUBLIC_BLOCKFROST_BASE_URL ?? "").trim(),
+  /** Header that carries the key for the custom endpoint. */
+  blockfrostAuthHeader: (process.env.NEXT_PUBLIC_BLOCKFROST_AUTH_HEADER ?? "dmtr-api-key").trim(),
   /** Optional Koios token. Without it the public Koios endpoint is used. */
   koiosKey: (process.env.NEXT_PUBLIC_KOIOS_API_KEY ?? "").trim(),
   /** Payment key hash of the verifier: a parameter of the script, so it fixes the script address. */

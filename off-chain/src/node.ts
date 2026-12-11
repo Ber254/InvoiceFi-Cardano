@@ -28,7 +28,7 @@ const NETWORK_IDS: Record<Network, 0 | 1> = { preview: 0, preprod: 0, mainnet: 1
 
 export type ProviderConfig =
   | { kind: "yaci"; url: string; adminUrl?: string }
-  | { kind: "blockfrost"; apiKey: string }
+  | { kind: "blockfrost"; apiKey: string; baseUrl?: string; authHeader?: string }
   | { kind: "koios"; network: Network; apiKey?: string };
 
 export const ROLES = ["verifier", "producer", "buyer", "investor1", "investor2", "investor3"] as const;
@@ -64,7 +64,14 @@ export function loadEnv(envFiles = ["../.env", ".env.local", ".env"]): EnvResult
     const adminUrl = (process.env.YACI_ADMIN_URL ?? "").trim();
     provider = { kind: "yaci", url: indexerUrl, adminUrl: adminUrl || undefined };
   } else if (blockfrost) {
-    provider = { kind: "blockfrost", apiKey: blockfrost };
+    // blockfrost.io: the key is a project id. A custom endpoint (e.g. Demeter) has its own URL
+    // and sends the key in a header (default `dmtr-api-key`).
+    provider = {
+      kind: "blockfrost",
+      apiKey: blockfrost,
+      baseUrl: (process.env.BLOCKFROST_BASE_URL ?? "").trim() || undefined,
+      authHeader: (process.env.BLOCKFROST_AUTH_HEADER ?? "").trim() || undefined,
+    };
   } else {
     provider = { kind: "koios", network, apiKey: (process.env.KOIOS_API_KEY ?? "").trim() || undefined };
   }
@@ -86,8 +93,14 @@ export function createProvider(config: ProviderConfig): ChainProvider {
   switch (config.kind) {
     case "yaci":
       return config.adminUrl ? new YaciProvider(config.url, config.adminUrl) : new YaciProvider(config.url);
-    case "blockfrost":
-      return new BlockfrostProvider(config.apiKey);
+    case "blockfrost": {
+      if (!config.baseUrl) return new BlockfrostProvider(config.apiKey);
+      const p = new BlockfrostProvider(config.baseUrl);
+      // MeshJS only sends a `project_id` header for blockfrost.io; add the endpoint's own header.
+      (p as unknown as { _axiosInstance: { defaults: { headers: { common: Record<string, string> } } } })
+        ._axiosInstance.defaults.headers.common[config.authHeader ?? "dmtr-api-key"] = config.apiKey;
+      return p;
+    }
     case "koios":
       // With a token, Koios' authenticated endpoint; without, the public one.
       return config.apiKey
