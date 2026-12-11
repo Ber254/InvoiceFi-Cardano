@@ -130,6 +130,22 @@ Demo transactions (fictional data, run on preprod):
 | Claim (investor3) | [`c800ffc456e4b13e56792dde6aca9a6d46593bfe6b31aad06301fbd1c347050b`](https://preprod.cardanoscan.io/transaction/c800ffc456e4b13e56792dde6aca9a6d46593bfe6b31aad06301fbd1c347050b) |
 <!-- PREPROD:END -->
 
+Second run on preprod, driven entirely from the web frontend with Eternl (the same operation lifecycle, a new invoice of 10,000 with financing of 8,500; the minted tUSD and the six wallets are the demo ones):
+
+| Step | Transaction |
+|---|---|
+| Create operation (producer signs in the browser, verifier co-signs in `/verify`) | [`9705457df9076fd4a0740b410ec8450df2927d4a231ff6d149e9ce1774ed42f0`](https://preprod.cardanoscan.io/transaction/9705457df9076fd4a0740b410ec8450df2927d4a231ff6d149e9ce1774ed42f0) |
+| Accept (buyer) | [`c33c35da45e60f03e991cdb843b03de8d1af043b022a546295dcaf32fedba48d`](https://preprod.cardanoscan.io/transaction/c33c35da45e60f03e991cdb843b03de8d1af043b022a546295dcaf32fedba48d) |
+| Contribute 3000 (investor1) | [`a60d854728b52be664379eeaee34dab006f0b8727100611b8a4c327f3fdc16d4`](https://preprod.cardanoscan.io/transaction/a60d854728b52be664379eeaee34dab006f0b8727100611b8a4c327f3fdc16d4) |
+| Contribute 2500 (investor2) | [`c32f1329ea3f27ba97735f50022582328a41f017313bc817e5d071c0d68802f9`](https://preprod.cardanoscan.io/transaction/c32f1329ea3f27ba97735f50022582328a41f017313bc817e5d071c0d68802f9) |
+| Contribute 3000 (investor3) | [`1f658f4ee7e83ce6136b42ad6a7b45f1963992bab8761934ee99d2c502670fe2`](https://preprod.cardanoscan.io/transaction/1f658f4ee7e83ce6136b42ad6a7b45f1963992bab8761934ee99d2c502670fe2) |
+| Disburse financing to producer | [`5f92096c10a8668b28eb11598d9b78de209fe95c3dde0a33e90f47caa706e9b0`](https://preprod.cardanoscan.io/transaction/5f92096c10a8668b28eb11598d9b78de209fe95c3dde0a33e90f47caa706e9b0) |
+| Mint 10,000 tUSD (buyer, wallet-menu faucet) | [`ea6652a66254e2df5a3bb17274e38c2850bd87d72b67dc2bc2147e307b5abb12`](https://preprod.cardanoscan.io/transaction/ea6652a66254e2df5a3bb17274e38c2850bd87d72b67dc2bc2147e307b5abb12) |
+| Repay 10,000 (buyer) | [`076bb370378c61369b25b9622c4ede1b99853b2220f43c0313477dc6e3ad38c6`](https://preprod.cardanoscan.io/transaction/076bb370378c61369b25b9622c4ede1b99853b2220f43c0313477dc6e3ad38c6) |
+| Claim (1st investor) | [`061c9510f2d75ed7ef7395ddbdc776599e7c4409a480be25e33bc4bf9ec45598`](https://preprod.cardanoscan.io/transaction/061c9510f2d75ed7ef7395ddbdc776599e7c4409a480be25e33bc4bf9ec45598) |
+| Claim (2nd investor) | [`4810515ff0bfdd889401c5144a1d02d7b3983720b26842c958099ce7a6d20ab0`](https://preprod.cardanoscan.io/transaction/4810515ff0bfdd889401c5144a1d02d7b3983720b26842c958099ce7a6d20ab0) |
+| Claim (3rd investor, closes the operation) | [`668ca35c7b3b80de12cd083cd8420f0aaed2b43b2125fc159338beee5afcaf02`](https://preprod.cardanoscan.io/transaction/668ca35c7b3b80de12cd083cd8420f0aaed2b43b2125fc159338beee5afcaf02) |
+
 On Cardano, "deploying" a validator means fixing its parameters: the address and policy id follow from the compiled blueprint and the verifier key (`just addresses`).
 
 ## ContractsLibrary: what we used and what we did not
