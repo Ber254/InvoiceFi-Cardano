@@ -8,7 +8,7 @@ Built for the Cardano DevX Hackathon (DeFi track). Generated with [cardano-init]
 
 | Name | Role | Contact |
 |---|---|---|
-| _TO BE COMPLETED by the team_ | | |
+| Bernardo Foco | Solo developer: smart contracts, off-chain library, frontend, product and pitch (built with the help of an AI coding agent) | [@Ber254](https://github.com/Ber254) |
 
 ## Project description
 
